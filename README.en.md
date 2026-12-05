@@ -41,7 +41,8 @@ signs in with their own account and sees only what concerns them.
   transfer, and the office approves it. Discounts, waivers and late fees per
   student, and overdue reports by grade and section.
 - **Grades, report cards and transcripts.** Exams per term, grade entry per
-  subject, grade sheets, report cards, honor roll and transcripts. Promotion to
+  subject, grade sheets, report cards, honor roll and transcripts. Management decides when
+  each term is published. Promotion to
   the next year keeps the full history.
 - **Attendance in minutes.** Daily and per subject, from a computer or phone,
   with leave requests and monthly reports per student, section and subject.
@@ -169,6 +170,7 @@ Onboarding includes loading your data and training your team.
 
 ## What's new
 
+- **Dec 5, 2026** · Grades are published by date: students and parents see each term once management publishes it. Parents see their child's attendance by month, with totals.
 - **Dec 5, 2026** · Showcase published, with a PDF presentation and direct access to the demo for each role.
 
 Full log: [CHANGELOG.md](CHANGELOG.md).

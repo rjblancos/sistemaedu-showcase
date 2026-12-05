@@ -41,7 +41,7 @@ necesita, y cada persona entra con su usuario y ve solo lo que le toca.
   multas por alumno, y reportes de morosidad por grado y sección.
 - **Notas, boletines y certificados.** Exámenes por lapso, registro de notas
   por materia, sábana de notas, boletines, lista de mérito y certificado de
-  notas. La promoción al año siguiente guarda todo el historial.
+  notas. Dirección decide cuándo se publica cada lapso. La promoción al año siguiente guarda todo el historial.
 - **Asistencia en minutos.** Diaria y por materia, desde la computadora o el
   celular, con permisos y justificativos y reportes mensuales por alumno,
   sección y materia. También la asistencia del personal.
@@ -167,6 +167,7 @@ capacitación de tu equipo.
 
 ## Novedades
 
+- **5-dic-2026** · Las notas se publican por fecha: alumnos y representantes ven cada lapso cuando dirección lo publica. El representante ve la asistencia de su hijo por mes, con totales.
 - **5-dic-2026** · Publicación de la vitrina, con presentación en PDF y acceso directo a la demo de cada perfil.
 
 Registro completo: [CHANGELOG.md](CHANGELOG.md).
