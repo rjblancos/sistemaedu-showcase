@@ -164,6 +164,7 @@ Onboarding includes loading your data and training your team.
 
 - Demo: [demo.tusistemaedu.com](https://demo.tusistemaedu.com)
 - Web: [tusistemaedu.com](https://tusistemaedu.com)
+- Email: [info@tusistemaedu.com](mailto:info@tusistemaedu.com)
 - Presentation: [PDF, in Spanish](presentacion/Sistema-Educativo-presentacion.pdf)
 
 ## What's new

@@ -162,6 +162,7 @@ capacitación de tu equipo.
 
 - Demo: [demo.tusistemaedu.com](https://demo.tusistemaedu.com)
 - Web: [tusistemaedu.com](https://tusistemaedu.com)
+- Correo: [info@tusistemaedu.com](mailto:info@tusistemaedu.com)
 - Presentación: [PDF](presentacion/Sistema-Educativo-presentacion.pdf)
 
 ## Novedades
