@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Educativo · Kusarive Solutions LLC</title>
+<meta name="description" content="Gestión escolar completa para colegios: cuotas y cobranza, notas y boletines, asistencia, comunicación con las familias, portales y la web del colegio, en un solo sistema.">
+<meta property="og:title" content="Sistema Educativo · gestión escolar en un solo lugar">
+<meta property="og:description" content="Cuotas, notas, asistencia, avisos y portales para cada familia. Demo pública con 8 perfiles.">
+<meta property="og:image" content="https://rjblancos.github.io/sistemaedu-showcase/capturas/direccion-panel.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acento:#0b61f9;--acento-2:#f15a24;--acento-3:#39b54a;--bg:#f5f8ff;--card:#ffffff;--txt:#0c1530;--suave:#4d5a78;--linea:#dfe6f5;--tinta-acento:#0848c0;--sombra:0 1px 2px rgba(12,21,48,.06),0 12px 32px -12px rgba(12,21,48,.18);--hero:linear-gradient(160deg,#eaf1ff 0%,#f5f8ff 55%,#fff4ee 100%);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1020;--card:#121a30;--txt:#eaf0ff;--suave:#a3b0cf;--linea:#232f4d;--tinta-acento:#7fb0ff;--sombra:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);--hero:linear-gradient(160deg,#0f1a38 0%,#0a1020 60%,#1e140f 100%);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0a1020;--card:#121a30;--txt:#eaf0ff;--suave:#a3b0cf;--linea:#232f4d;--tinta-acento:#7fb0ff;--sombra:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);--hero:linear-gradient(160deg,#0f1a38 0%,#0a1020 60%,#1e140f 100%);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--tinta-acento)}
+.envoltura{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+html:not([lang=en]) [data-en]{display:none!important}
+html[lang=en] [data-es]{display:none!important}
+.cifra b[data-en]{display:none}html[lang=en] .cifra b[data-es]{display:none}html[lang=en] .cifra b[data-en]{display:block}
+
+/* Cabecera */
+.barra{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--linea) 70%,transparent)}
+.barra .envoltura{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.marca img{height:34px;width:auto}
+.nav{display:flex;gap:22px;font-size:.92rem;font-weight:600}
+.nav a{color:var(--suave);text-decoration:none}.nav a:hover{color:var(--txt)}
+.acciones{display:flex;gap:8px;align-items:center}
+.pill{background:none;border:1px solid var(--linea);color:var(--txt);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600}
+.pill[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+@media (max-width:900px){.nav{display:none}}
+
+/* Portada */
+.portada{background:var(--hero);overflow:hidden;position:relative}
+.portada .envoltura{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center;padding-block:72px 88px}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-acento);background:color-mix(in srgb,var(--acento) 12%,transparent);padding:6px 12px;border-radius:999px}
+.etiqueta i{width:8px;height:8px;border-radius:50%;background:var(--acento-3);box-shadow:0 0 0 4px color-mix(in srgb,var(--acento-3) 25%,transparent)}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem);line-height:1.04;letter-spacing:-.028em;margin:18px 0 18px;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acento),#5b8cff 45%,var(--acento-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lema{font-size:1.16rem;color:var(--suave);max-width:560px;margin:0}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 20px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-1{background:var(--acento);color:#fff;box-shadow:0 10px 24px -10px var(--acento)}
+.btn-2{background:var(--card);color:var(--txt);border:1px solid var(--linea)}
+.btn small{font-weight:500;opacity:.8}
+.btn svg{width:18px;height:18px}
+.sello{margin-top:22px;font-size:.88rem;color:var(--suave)}
+
+.escena{position:relative;min-height:440px}
+.portatil{position:relative;border-radius:16px 16px 6px 6px;background:#0c1530;padding:10px 10px 0;box-shadow:0 40px 80px -30px rgba(12,21,48,.55);transform:perspective(1600px) rotateY(-11deg) rotateX(4deg);transform-origin:left center}
+.portatil img{border-radius:8px 8px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
+.portatil::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-14px;height:14px;background:linear-gradient(#c8d1e6,#9aa6c2);border-radius:0 0 18px 18px}
+.telefono{position:absolute;right:-6px;bottom:-34px;width:31%;min-width:150px;border-radius:30px;background:#0c1530;padding:8px;box-shadow:0 30px 60px -20px rgba(12,21,48,.6)}
+.telefono img{border-radius:23px;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.aviso-flot{position:absolute;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:10px 14px;box-shadow:var(--sombra);font-size:.82rem;line-height:1.3;animation:flota 6s ease-in-out infinite}
+.aviso-flot b{display:block;font-size:.86rem}
+.aviso-flot span{color:var(--suave)}
+.aviso-flot .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.af1{left:-26px;top:22px}.af2{left:6%;bottom:-6px;animation-delay:-2s}.af3{right:24%;top:-18px;animation-delay:-4s}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.aviso-flot{animation:none}.btn,.revela{transition:none!important}}
+@media (max-width:960px){.portada .envoltura{grid-template-columns:1fr;padding-block:48px 80px}.escena{margin-top:20px;min-height:0}.portatil{transform:none}.af1{left:0}.af3{display:none}}
+@media (max-width:520px){.aviso-flot{font-size:.74rem;padding:8px 10px}.af2{display:none}.telefono{width:36%;right:-4px}}
+
+/* Cifras */
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-44px;position:relative;z-index:2}
+.cifra{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:20px 22px;box-shadow:var(--sombra)}
+.cifra b{display:block;font-size:2.4rem;line-height:1.1;letter-spacing:-.03em;font-weight:800;color:var(--tinta-acento)}
+.cifra small{color:var(--suave);font-size:.92rem}
+.nota{font-size:.82rem;color:var(--suave);margin:10px 0 0}
+@media (max-width:760px){.cifras{grid-template-columns:1fr 1fr}}
+
+/* Secciones */
+section{padding-block:84px 8px}
+.cab{max-width:760px;margin-bottom:34px}
+.sobre{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acento-2);margin:0 0 10px}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+.cab p{color:var(--suave);font-size:1.06rem;margin:0}
+h3{font-size:1.06rem;margin:0 0 6px;letter-spacing:-.01em}
+
+.problemas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.problema{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:22px}
+.problema .n{font-size:.8rem;font-weight:800;color:var(--acento-2)}
+.problema p{color:var(--suave);font-size:.95rem;margin:0}
+@media (max-width:960px){.problemas{grid-template-columns:1fr 1fr}}@media (max-width:560px){.problemas{grid-template-columns:1fr}}
+
+.modulos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.modulo{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:22px;transition:transform .2s,box-shadow .2s}
+.modulo:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.modulo .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;color:#fff}
+.modulo .ic svg{width:22px;height:22px}
+.modulo p{color:var(--suave);font-size:.94rem;margin:0}
+.c1{background:var(--acento)}.c2{background:var(--acento-2)}.c3{background:var(--acento-3)}.c4{background:#7c4dff}.c5{background:#0ea5b7}.c6{background:#e11d74}
+@media (max-width:960px){.modulos{grid-template-columns:1fr 1fr}}@media (max-width:560px){.modulos{grid-template-columns:1fr}}
+
+/* Flujo de cobranza */
+.flujo-cobro{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--card);border:1px solid var(--linea);border-radius:20px;overflow:hidden;box-shadow:var(--sombra)}
+.paso{padding:24px 20px;border-right:1px solid var(--linea);position:relative}
+.paso:last-child{border-right:0}
+.paso b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--acento) 14%,transparent);color:var(--tinta-acento);font-size:.9rem;margin-bottom:10px}
+.paso h3{font-size:1rem}
+.paso p{margin:0;color:var(--suave);font-size:.9rem}
+@media (max-width:960px){.flujo-cobro{grid-template-columns:1fr}.paso{border-right:0;border-bottom:1px solid var(--linea)}.paso:last-child{border-bottom:0}}
+
+/* Roles */
+.roles{background:var(--card);border:1px solid var(--linea);border-radius:24px;padding:14px;box-shadow:var(--sombra)}
+.pestanas{display:flex;gap:6px;overflow-x:auto;padding:4px;scrollbar-width:thin}
+.pestanas button{flex-shrink:0;border:0;background:none;color:var(--suave);font:inherit;font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:12px;cursor:pointer}
+.pestanas button[aria-selected=true]{background:var(--acento);color:#fff}
+.pestanas button:focus-visible{outline:2px solid var(--acento-2);outline-offset:2px}
+.rol{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;padding:22px 14px 14px;align-items:center}
+.rol .pantallas{position:relative}.rol .pantallas:has(.mov){padding-right:14%}
+.rol .pantallas .esc{border-radius:12px;border:1px solid var(--linea);box-shadow:var(--sombra);aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
+.rol .pantallas .mov{position:absolute;right:0;bottom:-18px;width:26%;border-radius:22px;border:6px solid #0c1530;box-shadow:var(--sombra);aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.rol h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:8px}
+.rol .desc{color:var(--suave);margin:0 0 16px}
+.rol ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px}
+.rol li{display:flex;gap:10px;font-size:.95rem}
+.rol li::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--acento-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (max-width:900px){.rol{grid-template-columns:1fr}.rol .pantallas{margin-bottom:24px}}
+
+/* Galería */
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;grid-auto-flow:dense;align-items:start}
+.galeria figure{margin:0;background:var(--card);border:1px solid var(--linea);border-radius:16px;overflow:hidden;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.galeria figure:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.galeria img{aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%;border-bottom:1px solid var(--linea)}
+.galeria figcaption{padding:12px 14px;font-size:.88rem;color:var(--suave)}
+.galeria .ancha{grid-column:span 2;grid-row:span 2}
+@media (max-width:900px){.galeria{grid-template-columns:1fr 1fr}.galeria .ancha{grid-column:span 2;grid-row:auto}}@media (max-width:560px){.galeria{grid-template-columns:1fr}.galeria .ancha{grid-column:auto;grid-row:auto}}
+.moviles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.moviles figure{margin:0;text-align:center;cursor:zoom-in}
+.moviles img{border-radius:28px;border:8px solid #0c1530;box-shadow:var(--sombra);aspect-ratio:9/19.5;object-fit:cover;object-position:top;width:100%}
+.moviles figcaption{font-size:.86rem;color:var(--suave);margin-top:10px}
+@media (max-width:760px){.moviles{grid-template-columns:1fr 1fr}}
+
+/* Niveles, seguridad, pasos */
+.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.nivel{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:24px;border-top:5px solid var(--acento)}
+.nivel:nth-child(2){border-top-color:var(--acento-3)}.nivel:nth-child(3){border-top-color:var(--acento-2)}
+.nivel small{font-weight:700;color:var(--suave);letter-spacing:.04em;text-transform:uppercase;font-size:.74rem}
+.nivel ul{margin:12px 0 0;padding-left:18px;color:var(--suave);font-size:.93rem}
+@media (max-width:860px){.niveles{grid-template-columns:1fr}}
+.garantias{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.garantia{display:flex;gap:14px;background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:20px}
+.garantia .ic{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acento) 12%,transparent);color:var(--tinta-acento)}
+.garantia .ic svg{width:20px;height:20px}
+.garantia p{margin:0;color:var(--suave);font-size:.92rem}
+@media (max-width:960px){.garantias{grid-template-columns:1fr 1fr}}@media (max-width:560px){.garantias{grid-template-columns:1fr}}
+.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pasos div{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:22px;position:relative}
+.pasos div::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--acento-2);color:#fff;font-weight:800;margin-bottom:12px}
+.pasos p{margin:0;color:var(--suave);font-size:.93rem}
+@media (max-width:860px){.pasos{grid-template-columns:1fr}}
+.tec{display:flex;flex-wrap:wrap;gap:10px}
+.tec span{background:var(--card);border:1px solid var(--linea);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:600}
+
+/* Contacto */
+.contacto{margin-top:84px;border-radius:28px;padding:56px 44px;background:linear-gradient(135deg,#0b61f9,#0848c0 55%,#1d2b6b);color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.contacto::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(241,90,36,.55),transparent 70%)}
+.contacto h2{color:#fff}
+.contacto p{color:#dbe6ff;margin:0}
+.contacto .datos{display:grid;gap:10px;position:relative;z-index:1}
+.contacto .datos a{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px}
+.contacto .datos a span{font-weight:500;color:#cfe0ff}
+@media (max-width:860px){.contacto{grid-template-columns:1fr;padding:38px 24px}}
+
+.novedades{border-left:3px solid var(--acento);padding-left:18px;display:grid;gap:8px}
+.novedades p{margin:0}
+footer{padding:48px 0 64px;color:var(--suave);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* Visor */
+.visor{position:fixed;inset:0;z-index:50;background:rgba(5,10,24,.9);display:grid;place-items:center;padding:24px}
+.visor img{max-height:88vh;width:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.visor p{color:#dfe7ff;text-align:center;margin:12px 0 0;font-size:.95rem}
+.visor button{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+.revela{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.revela.visto{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="barra"><div class="envoltura">
+  <a class="marca" href="#"><img src="assets/logo.png" alt="Sistema Educativo" width="109" height="34"></a>
+  <nav class="nav">
+    <a href="#funciones"><span data-es>Funciones</span><span data-en>Features</span></a>
+    <a href="#perfiles"><span data-es>Perfiles</span><span data-en>Roles</span></a>
+    <a href="#capturas"><span data-es>Capturas</span><span data-en>Screenshots</span></a>
+    <a href="#seguridad"><span data-es>Seguridad</span><span data-en>Security</span></a>
+    <a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a>
+  </nav>
+  <div class="acciones idioma"><button class="pill" data-lang="es" aria-pressed="true">ES</button><button class="pill" data-lang="en" aria-pressed="false">EN</button></div>
+</div></div>
+
+<header class="portada"><div class="envoltura">
+  <div>
+    <span class="etiqueta"><i></i><span data-es>En producción · demo pública con 8 perfiles</span><span data-en>Live · public demo with 8 roles</span></span>
+    <h1 data-es>Tu colegio ordenado: <em>cuotas, notas y familias</em> en un solo lugar.</h1>
+    <h1 data-en>Your school in order: <em>fees, grades and families</em> in one place.</h1>
+    <p class="lema" data-es>Cobranza de mensualidades, notas y boletines, asistencia, avisos a los representantes y la web del colegio, en un solo sistema. Cada persona entra con su usuario y ve solo lo que le toca. Pensado para Venezuela y listo para cualquier país de habla hispana.</p>
+    <p class="lema" data-en>Tuition collection, grades and report cards, attendance, notices to parents and the school's own website, in a single system. Everyone signs in with their own account and sees only what concerns them. Built for Venezuela and ready for any Spanish-speaking country.</p>
+    <div class="botones">
+      <a class="btn btn-1" href="https://demo.tusistemaedu.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg><span data-es>Probar la demo en vivo</span><span data-en>Try the live demo</span></a>
+      <a class="btn btn-2" href="presentacion/Sistema-Educativo-presentacion.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg><span data-es>Presentación</span><span data-en>Presentation</span> <small>PDF</small></a>
+    </div>
+    <p class="sello" data-es>Sistema propietario de Kusarive Solutions LLC · sin instalar nada · funciona en el navegador</p>
+    <p class="sello" data-en>Proprietary system by Kusarive Solutions LLC · nothing to install · runs in the browser</p>
+  </div>
+  <div class="escena" aria-hidden="true">
+    <div class="portatil"><img src="capturas/direccion-panel.jpg" alt="" width="1440" height="900"></div>
+    <div class="telefono"><img src="capturas/movil/representante-panel.jpg" alt="" width="780" height="1688"></div>
+    <div class="aviso-flot af1"><div class="ic c3"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><div><b data-es>Pago registrado</b><b data-en>Payment recorded</b><span data-es>Mensualidad · Pago Móvil</span><span data-en>Monthly fee · mobile payment</span></div></div>
+    <div class="aviso-flot af2"><div class="ic c1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg></div><div><b data-es>Boletín publicado</b><b data-en>Report card published</b><span data-es>Primer lapso</span><span data-en>First term</span></div></div>
+    <div class="aviso-flot af3"><div class="ic c2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div><div><b data-es>Aviso enviado</b><b data-en>Notice sent</b><span data-es>Reunión de representantes</span><span data-en>Parents' meeting</span></div></div>
+  </div>
+</div></header>
+
+<main class="envoltura">
+  <div class="cifras">
+    <div class="cifra"><b>8</b><small data-es>perfiles, cada uno con su panel</small><small data-en>roles, each with its own dashboard</small></div>
+    <div class="cifra"><b>3</b><small data-es>lapsos por año, con boletín y certificado de notas</small><small data-en>terms per year, with report card and transcript</small></div>
+    <div class="cifra"><b>1</b><small data-es>dirección web propia para cada colegio</small><small data-en>own web address for every school</small></div>
+    <div class="cifra"><b>0</b><small data-es>programas que instalar</small><small data-en>programs to install</small></div>
+  </div>
+  <p class="nota" data-es>La demo pública trae un colegio de ejemplo completo: cinco años con dos secciones cada uno, el año escolar en curso y el anterior cerrado, con sus notas, asistencias, cuotas y egresados.</p><p class="nota" data-en>The public demo includes a complete sample school: five years with two sections each, the current school year and the previous one closed, with grades, attendance, fees and graduates.</p>
+
+  <section id="resuelve" class="revela">
+    <div class="cab"><p class="sobre" data-es>El día a día de muchos colegios</p><p class="sobre" data-en>Everyday life in many schools</p>
+      <h2 data-es>La información está regada y las familias no saben dónde enterarse.</h2><h2 data-en>Information is scattered and families don't know where to look.</h2></div>
+    <div class="problemas">
+      <div class="problema"><p class="n">01</p><h3 data-es>Morosos en un Excel</h3><h3 data-en>Late payers in a spreadsheet</h3><p data-es>Y los comprobantes de pago, en el teléfono de alguien.</p><p data-en>And payment receipts on somebody's phone.</p></div>
+      <div class="problema"><p class="n">02</p><h3 data-es>Notas en el cuaderno</h3><h3 data-en>Grades in a notebook</h3><p data-es>Boletines armados a mano al cierre de cada lapso.</p><p data-en>Report cards built by hand at the end of every term.</p></div>
+      <div class="problema"><p class="n">03</p><h3 data-es>Cinco grupos de mensajería</h3><h3 data-en>Five chat groups</h3><p data-es>Circulares que nunca llegan a casa y llamadas para preguntar.</p><p data-en>Notices that never reach home and calls just to ask.</p></div>
+      <div class="problema"><p class="n">04</p><h3 data-es>Horas confirmando pagos</h3><h3 data-en>Hours confirming payments</h3><p data-es>El equipo busca datos en vez de atender a los alumnos.</p><p data-en>Staff hunt for data instead of looking after students.</p></div>
+    </div>
+  </section>
+
+  <section id="funciones" class="revela">
+    <div class="cab"><p class="sobre" data-es>Todo lo que pasa en el colegio</p><p class="sobre" data-en>Everything that happens at school</p>
+      <h2 data-es>Lo administrativo, lo académico y las familias, conectados.</h2><h2 data-en>Administration, academics and families, connected.</h2>
+      <p data-es>De maternal a quinto año. Lo que se carga una vez lo ve todo el que lo necesita.</p><p data-en>From nursery to the final year of high school. What is entered once is seen by everyone who needs it.</p></div>
+    <div class="modulos">
+      <div class="modulo"><div class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3 data-es>Cuotas y cobranza</h3><h3 data-en>Fees and collections</h3><p data-es>Matrícula y mensualidades con vencimiento, en dólares o bolívares. El representante paga en línea (Pago Móvil o dólar digital, a través de PagosBI) o reporta su transferencia, y administración la aprueba.</p><p data-en>Enrollment and monthly fees with due dates, in dollars or bolívars. Parents pay online (mobile payment or digital dollars, through PagosBI) or report their transfer, and the office approves it.</p></div>
+      <div class="modulo"><div class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg></div><h3 data-es>Notas y boletines</h3><h3 data-en>Grades and report cards</h3><p data-es>Exámenes por lapso, sábana de notas, boletines y lista de mérito. Promoción al año siguiente con el historial guardado.</p><p data-en>Exams per term, grade sheets, report cards and honor roll. Promotion to the next year with full history kept.</p></div>
+      <div class="modulo"><div class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2 2 4-4"/></svg></div><h3 data-es>Asistencia</h3><h3 data-en>Attendance</h3><p data-es>Diaria y por materia, desde la computadora o el celular, con permisos y justificativos y reportes por mes.</p><p data-en>Daily and per subject, from a computer or phone, with leave requests and monthly reports.</p></div>
+      <div class="modulo"><div class="ic c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3 data-es>Comunicación</h3><h3 data-en>Communication</h3><p data-es>Cartelera de avisos por rol, eventos y calendario, correo y SMS masivos y chat interno sin números personales.</p><p data-en>Notice board by role, events and calendar, bulk email and SMS, and in-app chat with no personal numbers.</p></div>
+      <div class="modulo"><div class="ic c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3 data-es>Portales</h3><h3 data-en>Portals</h3><p data-es>El representante ve cuotas, notas, asistencia y avisos de cada hijo desde el navegador del teléfono. El alumno, su horario, tareas y exámenes en línea.</p><p data-en>Parents see fees, grades, attendance and notices for each child from their phone's browser. Students see their timetable, homework and online exams.</p></div>
+      <div class="modulo"><div class="ic c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3 data-es>La web del colegio</h3><h3 data-en>The school's website</h3><p data-es>Cada colegio recibe su dirección propia con noticias, galería, eventos y contacto, que su equipo actualiza desde el panel.</p><p data-en>Each school gets its own address with news, gallery, events and contact form, updated by staff from the dashboard.</p></div>
+      <div class="modulo"><div class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></svg></div><h3 data-es>Personal y nómina</h3><h3 data-en>Staff and payroll</h3><p data-es>Directorio, cargos, asistencia y permisos del personal, nómina con impresión en lote y evaluación docente.</p><p data-en>Staff directory, roles, attendance and leave, payroll with batch printing and teacher evaluation.</p></div>
+      <div class="modulo"><div class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div><h3 data-es>Contabilidad e inventario</h3><h3 data-en>Accounting and inventory</h3><p data-es>Ingresos, gastos, cuentas bancarias y estado de ganancias y pérdidas. Artículos, proveedores, compras y entregas.</p><p data-en>Income, expenses, bank accounts and profit-and-loss statement. Items, suppliers, purchases and deliveries.</p></div>
+      <div class="modulo"><div class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3 data-es>Biblioteca, transporte y residencia</h3><h3 data-en>Library, transport and boarding</h3><p data-es>Libros, miembros y préstamos; rutas, vehículos y alumnos asignados; habitaciones para colegios con internado.</p><p data-en>Books, members and loans; routes, vehicles and assigned students; rooms for boarding schools.</p></div>
+    </div>
+  </section>
+
+  <section id="cobranza" class="revela">
+    <div class="cab"><p class="sobre" data-es>Así funciona la cobranza cada mes</p><p class="sobre" data-en>How collections work every month</p>
+      <h2 data-es>De la cuota al reporte, sin perseguir a nadie.</h2><h2 data-en>From fee to report, without chasing anyone.</h2></div>
+    <div class="flujo-cobro">
+      <div class="paso"><b>1</b><h3><span data-es>Defines las cuotas</span><span data-en>Set the fees</span></h3><p data-es>Matrícula y mensualidades del año, con monto y día de vencimiento.</p><p data-en>Enrollment and monthly fees for the year, with amount and due day.</p></div>
+      <div class="paso"><b>2</b><h3><span data-es>La familia ve su saldo</span><span data-en>Families see their balance</span></h3><p data-es>En su portal aparece lo que debe y lo que vence, por cada hijo.</p><p data-en>Their portal shows what is owed and what is due, per child.</p></div>
+      <div class="paso"><b>3</b><h3><span data-es>Paga o reporta</span><span data-en>Pay or report</span></h3><p data-es>En línea, o sube el comprobante de su transferencia.</p><p data-en>Online, or upload the transfer receipt.</p></div>
+      <div class="paso"><b>4</b><h3><span data-es>Administración confirma</span><span data-en>The office confirms</span></h3><p data-es>Aprueba el pago reportado o registra el efectivo, y queda el recibo.</p><p data-en>Approves the reported payment or records cash, and a receipt is issued.</p></div>
+      <div class="paso"><b>5</b><h3><span data-es>Reportes al día</span><span data-en>Up-to-date reports</span></h3><p data-es>Morosidad por sección, pagos del período y saldo de cada alumno.</p><p data-en>Overdue balances by section, payments for the period and each student's balance.</p></div>
+    </div>
+  </section>
+
+  <section id="perfiles" class="revela">
+    <div class="cab"><p class="sobre" data-es>Un panel para cada persona</p><p class="sobre" data-en>A dashboard for each person</p>
+      <h2 data-es>Cada quien entra con su usuario y ve solo lo que le toca.</h2><h2 data-en>Everyone signs in with their own account and sees only what concerns them.</h2>
+      <p data-es>Elige un perfil y entra a la demo pública con un clic, sin registrarte. Nada de lo que hagas se guarda.</p><p data-en>Pick a role and enter the public demo in one click, no sign-up. Nothing you do is saved.</p></div>
+    <div class="roles">
+      <div class="pestanas" role="tablist" aria-label="Perfiles">
+        <button role="tab" aria-selected="true" aria-controls="r-direccion" id="t-direccion"><span data-es>Dirección</span><span data-en>Principal</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-docente" id="t-docente"><span data-es>Docente</span><span data-en>Teacher</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-representante" id="t-representante"><span data-es>Representante</span><span data-en>Parent</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-alumno" id="t-alumno"><span data-es>Alumno</span><span data-en>Student</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-contador" id="t-contador"><span data-es>Contador</span><span data-en>Accountant</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-recepcion" id="t-recepcion"><span data-es>Recepción</span><span data-en>Front desk</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-biblioteca" id="t-biblioteca"><span data-es>Biblioteca</span><span data-en>Library</span></button>
+        <button role="tab" aria-selected="false" aria-controls="r-transporte" id="t-transporte"><span data-es>Transporte</span><span data-en>Transport</span></button>
+      </div>
+      <!--ROLES-->
+      <div class="rol" role="tabpanel" id="r-direccion" aria-labelledby="t-direccion">
+        <div class="pantallas"><img class="esc" src="capturas/direccion-boletin.jpg" alt="Dirección" loading="lazy" width="1440" height="900"></div>
+        <div><h3 data-es>Dirección</h3><h3 data-en>Principal</h3><p class="desc" data-es>El panorama completo del colegio en una pantalla y el control de todo lo demás.</p><p class="desc" data-en>The whole school at a glance, and control over everything else.</p>
+          <ul data-es><li>Alumnos, docentes, representantes y personal de un vistazo</li><li>Cobranza, morosidad y reportes académicos</li><li>Calendario, eventos y cartelera de avisos</li><li>Usuarios, permisos y configuración del año escolar</li></ul><ul data-en><li>Students, teachers, parents and staff at a glance</li><li>Collections, overdue balances and academic reports</li><li>Calendar, events and notice board</li><li>Users, permissions and school-year setup</li></ul>
+          <a class="btn btn-1" href="https://demo.tusistemaedu.com/login?rol=admin" target="_blank" rel="noopener"><span data-es>Entrar como dirección</span><span data-en>Sign in as principal</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-docente" aria-labelledby="t-docente" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/docente-asistencia.jpg" alt="Docente" loading="lazy" width="1440" height="900"><img class="mov" src="capturas/movil/docente-asistencia.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+        <div><h3 data-es>Docente</h3><h3 data-en>Teacher</h3><p class="desc" data-es>Lo que necesita para su clase, desde la computadora o el celular.</p><p class="desc" data-en>Everything needed for class, from a computer or phone.</p>
+          <ul data-es><li>Asistencia del día en minutos</li><li>Notas por materia y lapso</li><li>Tareas, plan de lección y material de estudio</li><li>Su horario y sus secciones</li></ul><ul data-en><li>Today&#x27;s attendance in minutes</li><li>Grades per subject and term</li><li>Homework, lesson plans and study material</li><li>Their timetable and sections</li></ul>
+          <a class="btn btn-1" href="https://demo.tusistemaedu.com/login?rol=docente" target="_blank" rel="noopener"><span data-es>Entrar como docente</span><span data-en>Sign in as teacher</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-representante" aria-labelledby="t-representante" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/representante-panel.jpg" alt="Representante" loading="lazy" width="1440" height="900"><img class="mov" src="capturas/movil/representante-notas.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+        <div><h3 data-es>Representante</h3><h3 data-en>Parent</h3><p class="desc" data-es>La vida escolar de sus hijos en el teléfono, sin descargar ninguna aplicación.</p><p class="desc" data-en>Their children&#x27;s school life on their phone, with no app to download.</p>
+          <ul data-es><li>Un solo usuario para todos sus hijos</li><li>Lo que debe, lo pagado y el reporte de pago</li><li>Notas, asistencia y horario de cada hijo</li><li>Avisos oficiales y chat con el colegio</li></ul><ul data-en><li>One account for all their children</li><li>What is owed, what is paid and payment reporting</li><li>Grades, attendance and timetable for each child</li><li>Official notices and chat with the school</li></ul>
+          <a class="btn btn-1" href="https://demo.tusistemaedu.com/login?rol=representante" target="_blank" rel="noopener"><span data-es>Entrar como representante</span><span data-en>Sign in as parent</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-alumno" aria-labelledby="t-alumno" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/alumno-horario.jpg" alt="Alumno" loading="lazy" width="1440" height="900"><img class="mov" src="capturas/movil/alumno-panel.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+        <div><h3 data-es>Alumno</h3><h3 data-en>Student</h3><p class="desc" data-es>Su propio portal con todo lo que tiene que hacer y saber.</p><p class="desc" data-en>Their own portal with everything they need to do and know.</p>
+          <ul data-es><li>Horario de clases</li><li>Notas y resultados por lapso</li><li>Tareas pendientes y material</li><li>Exámenes en línea</li></ul><ul data-en><li>Class timetable</li><li>Grades and results per term</li><li>Pending homework and materials</li><li>Online exams</li></ul>
+          <a class="btn btn-1" href="https://demo.tusistemaedu.com/login?rol=estudiante" target="_blank" rel="noopener"><span data-es>Entrar como alumno</span><span data-en>Sign in as student</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-contador" aria-labelledby="t-contador" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/contador-panel.jpg" alt="Contador" loading="lazy" width="1440" height="900"></div>
+        <div><h3 data-es>Contador</h3><h3 data-en>Accountant</h3><p class="desc" data-es>Los números del colegio, ordenados y al día.</p><p class="desc" data-en>The school&#x27;s numbers, organized and up to date.</p>
+          <ul data-es><li>Ingresos y gastos del mes y del año en gráficas</li><li>Facturas de cuotas con exoneración, multa, pagado y saldo</li><li>Pagos reportados por aprobar</li><li>Contabilidad, cuentas bancarias e informes</li></ul><ul data-en><li>Income and expenses for the month and year in charts</li><li>Fee invoices with waivers, late fees, paid amount and balance</li><li>Reported payments awaiting approval</li><li>Accounting, bank accounts and reports</li></ul>
+          <a class="btn btn-1" href="https://demo.tusistemaedu.com/login?rol=contador" target="_blank" rel="noopener"><span data-es>Entrar como contador</span><span data-en>Sign in as accountant</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-recepcion" aria-labelledby="t-recepcion" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/recepcion-admisiones.jpg" alt="Recepción" loading="lazy" width="1440" height="900"></div>
+        <div><h3 data-es>Recepción</h3><h3 data-en>Front desk</h3><p class="desc" data-es>La puerta del colegio, registrada.</p><p class="desc" data-en>The school&#x27;s front door, on record.</p>
+          <ul data-es><li>Consultas de admisión con seguimiento</li><li>Libro de visitas</li><li>Quejas y llamadas</li><li>Correspondencia recibida y enviada</li></ul><ul data-en><li>Admission inquiries with follow-up</li><li>Visitor log</li><li>Complaints and phone calls</li><li>Incoming and outgoing mail</li></ul>
+          <a class="btn btn-1" href="https://demo.tusistemaedu.com/login?rol=recepcionista" target="_blank" rel="noopener"><span data-es>Entrar como recepción</span><span data-en>Sign in as front desk</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-biblioteca" aria-labelledby="t-biblioteca" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/biblioteca-prestamos.jpg" alt="Biblioteca" loading="lazy" width="1440" height="900"></div>
+        <div><h3 data-es>Biblioteca</h3><h3 data-en>Library</h3><p class="desc" data-es>El catálogo y los préstamos, sin cuaderno.</p><p class="desc" data-en>Catalog and loans, no notebook needed.</p>
+          <ul data-es><li>Catálogo de libros por categoría</li><li>Miembros de la biblioteca</li><li>Préstamos y devoluciones</li><li>Lo que cada alumno tiene prestado</li></ul><ul data-en><li>Book catalog by category</li><li>Library members</li><li>Loans and returns</li><li>What each student has borrowed</li></ul>
+          <a class="btn btn-1" href="https://demo.tusistemaedu.com/login?rol=bibliotecario" target="_blank" rel="noopener"><span data-es>Entrar como biblioteca</span><span data-en>Sign in as library</span></a>
+        </div>
+      </div>
+      <div class="rol" role="tabpanel" id="r-transporte" aria-labelledby="t-transporte" hidden>
+        <div class="pantallas"><img class="esc" src="capturas/transporte-reporte.jpg" alt="Transporte" loading="lazy" width="1440" height="900"></div>
+        <div><h3 data-es>Transporte</h3><h3 data-en>Transport</h3><p class="desc" data-es>Rutas, vehículos y alumnos asignados.</p><p class="desc" data-en>Routes, vehicles and assigned students.</p>
+          <ul data-es><li>Rutas con su tarifa</li><li>Vehículos y conductores</li><li>Alumnos asignados a cada ruta</li><li>El representante ve la ruta de su hijo</li></ul><ul data-en><li>Routes with their fee</li><li>Vehicles and drivers</li><li>Students assigned to each route</li><li>Parents see their child&#x27;s route</li></ul>
+          <a class="btn btn-1" href="https://demo.tusistemaedu.com/login?rol=conductor" target="_blank" rel="noopener"><span data-es>Entrar como transporte</span><span data-en>Sign in as transport</span></a>
+        </div>
+      </div>
+      <!--/ROLES-->
+    </div>
+  </section>
+
+  <section id="capturas" class="revela">
+    <div class="cab"><p class="sobre" data-es>Capturas reales</p><p class="sobre" data-en>Real screenshots</p>
+      <h2 data-es>Así se ve por dentro.</h2><h2 data-en>What it looks like inside.</h2>
+      <p data-es>Tomadas del colegio de la demo pública, con datos de ejemplo. Toca una para ampliarla.</p><p data-en>Taken from the public demo school, with sample data. Tap one to enlarge it. The interface is in Spanish.</p></div>
+    <div class="galeria">
+      <!--GALERIA-->
+      <figure class="ancha">
+        <img src="capturas/direccion-panel.jpg" alt="Dirección: el panorama del colegio, con ingresos y gastos del mes y del año." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Dirección: el panorama del colegio, con ingresos y gastos del mes y del año.</figcaption><figcaption data-en>Principal: the school at a glance, with income and expenses for the month and year.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/direccion-certificado.jpg" alt="Certificado de notas de un egresado, con los tres lapsos y el promedio." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Certificado de notas de un egresado, con los tres lapsos y el promedio.</figcaption><figcaption data-en>A graduate&#x27;s transcript, with all three terms and the average.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/direccion-sabana.jpg" alt="Sábana de notas del lapso por sección." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Sábana de notas del lapso por sección.</figcaption><figcaption data-en>Term grade sheet per section.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/direccion-asistencia.jpg" alt="Asistencia del día por sección: presente, tarde, ausente, medio día o permiso." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Asistencia del día por sección: presente, tarde, ausente, medio día o permiso.</figcaption><figcaption data-en>Daily attendance per section: present, late, absent, half day or excused.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/direccion-calendario.jpg" alt="Calendario académico con eventos, reuniones y vacaciones." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Calendario académico con eventos, reuniones y vacaciones.</figcaption><figcaption data-en>Academic calendar with events, meetings and holidays.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/contador-cuotas.jpg" alt="Facturas de cuotas por alumno, con exoneración, multa, pagado y saldo." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Facturas de cuotas por alumno, con exoneración, multa, pagado y saldo.</figcaption><figcaption data-en>Fee invoices per student, with waivers, late fees, paid amount and balance.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/alumno-notas.jpg" alt="Resultados del lapso que ve el alumno, materia por materia." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Resultados del lapso que ve el alumno, materia por materia.</figcaption><figcaption data-en>Term results as the student sees them, subject by subject.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/alumno-examen.jpg" alt="Exámenes en línea con su duración y estado." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Exámenes en línea con su duración y estado.</figcaption><figcaption data-en>Online exams with duration and status.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/direccion-conducta.jpg" alt="Registro de conducta: incidentes con puntos positivos y negativos." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Registro de conducta: incidentes con puntos positivos y negativos.</figcaption><figcaption data-en>Behavior records: incidents with positive and negative points.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/biblioteca-libros.jpg" alt="Catálogo de la biblioteca." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Catálogo de la biblioteca.</figcaption><figcaption data-en>Library catalog.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/transporte-rutas.jpg" alt="Rutas de transporte con su tarifa." loading="lazy" width="1440" height="900">
+        <figcaption data-es>Rutas de transporte con su tarifa.</figcaption><figcaption data-en>Transport routes with their fee.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/web-colegio.jpg" alt="La web pública del colegio, con su cartelera de avisos." loading="lazy" width="1440" height="900">
+        <figcaption data-es>La web pública del colegio, con su cartelera de avisos.</figcaption><figcaption data-en>The school&#x27;s public website, with its notice board.</figcaption>
+      </figure>
+      <!--/GALERIA-->
+    </div>
+    <div class="moviles">
+      <!--MOVILES-->
+      <figure>
+        <img src="capturas/movil/representante-panel.jpg" alt="Con un solo usuario, el representante ve materias, avisos, exámenes y cuotas de cada hijo." loading="lazy" width="780" height="1688">
+        <figcaption data-es>Con un solo usuario, el representante ve materias, avisos, exámenes y cuotas de cada hijo.</figcaption><figcaption data-en>With one account, parents see subjects, notices, exams and fees for each child.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/movil/alumno-panel.jpg" alt="El panel del alumno: tareas pendientes, libros prestados, asistencia del mes y puntos de conducta." loading="lazy" width="780" height="1688">
+        <figcaption data-es>El panel del alumno: tareas pendientes, libros prestados, asistencia del mes y puntos de conducta.</figcaption><figcaption data-en>The student&#x27;s dashboard: pending homework, borrowed books, monthly attendance and behavior points.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/movil/alumno-horario.jpg" alt="Su horario de clases por día, con materia, aula y docente." loading="lazy" width="780" height="1688">
+        <figcaption data-es>Su horario de clases por día, con materia, aula y docente.</figcaption><figcaption data-en>Their class timetable by day, with subject, room and teacher.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/movil/representante-notas.jpg" alt="Las notas del lapso de su hijo, materia por materia, sin esperar la entrega de boletines." loading="lazy" width="780" height="1688">
+        <figcaption data-es>Las notas del lapso de su hijo, materia por materia, sin esperar la entrega de boletines.</figcaption><figcaption data-en>Their child&#x27;s term grades, subject by subject, without waiting for report-card day.</figcaption>
+      </figure>
+      <!--/MOVILES-->
+    </div>
+  </section>
+
+  <section id="niveles" class="revela">
+    <div class="cab"><p class="sobre" data-es>Para cada nivel</p><p class="sobre" data-en>For every level</p>
+      <h2 data-es>Un mismo sistema, de maternal a quinto año.</h2><h2 data-en>One system, from nursery to the final year.</h2></div>
+    <div class="niveles">
+      <div class="nivel"><small data-es>Educación inicial</small><small data-en>Early education</small><h3 data-es>Maternal y preescolar</h3><h3 data-en>Nursery and preschool</h3><ul data-es><li>Avisos y eventos para los representantes</li><li>Chat con el colegio sin números personales</li><li>Asistencia diaria</li><li>Galería de actividades en la web</li></ul><ul data-en><li>Notices and events for parents</li><li>Chat with the school, no personal numbers</li><li>Daily attendance</li><li>Activity gallery on the website</li></ul></div>
+      <div class="nivel"><small data-es>Educación primaria</small><small data-en>Primary education</small><h3 data-es>1.º a 6.º grado</h3><h3 data-en>Grades 1 to 6</h3><ul data-es><li>Notas y boletines por lapso</li><li>Tareas y material de estudio</li><li>Horario por sección</li><li>Comunicación con el docente guía</li></ul><ul data-en><li>Grades and report cards per term</li><li>Homework and study material</li><li>Timetable per section</li><li>Contact with the homeroom teacher</li></ul></div>
+      <div class="nivel"><small data-es>Educación media</small><small data-en>Secondary education</small><h3 data-es>1.º a 5.º año</h3><h3 data-en>Years 1 to 5</h3><ul data-es><li>Docente y horario por materia</li><li>Exámenes, sábana de notas y lista de mérito</li><li>Asistencia por materia</li><li>Portal del alumno con sus notas</li></ul><ul data-en><li>Teacher and timetable per subject</li><li>Exams, grade sheets and honor roll</li><li>Attendance per subject</li><li>Student portal with their grades</li></ul></div>
+    </div>
+  </section>
+
+  <section id="seguridad" class="revela">
+    <div class="cab"><p class="sobre" data-es>Tus datos, cuidados</p><p class="sobre" data-en>Your data, protected</p>
+      <h2 data-es>La información de cada colegio es solo de ese colegio.</h2><h2 data-en>Each school's information belongs to that school only.</h2>
+      <p data-es>Trabajamos con datos de menores de edad y de familias, y los tratamos con ese cuidado.</p><p data-en>We handle data about minors and families, and treat it with that level of care.</p></div>
+    <div class="garantias">
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><div><h3 data-es>Datos aislados</h3><h3 data-en>Isolated data</h3><p data-es>Cada colegio tiene su propio espacio; ningún otro colegio de la plataforma ve su información.</p><p data-en>Each school has its own space; no other school on the platform can see its data.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1M18 8l2 2 3-3"/></svg></div><div><h3 data-es>Usuarios y permisos</h3><h3 data-en>Users and permissions</h3><p data-es>Cada persona tiene su usuario y solo ve lo que su rol le permite.</p><p data-en>Everyone has their own account and sees only what their role allows.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><h3 data-es>Conexión cifrada</h3><h3 data-en>Encrypted connection</h3><p data-es>Todo el sistema funciona con conexión segura, desde la computadora o el celular.</p><p data-en>The whole system runs over a secure connection, from computer or phone.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><div><h3 data-es>Respaldos automáticos</h3><h3 data-en>Automatic backups</h3><p data-es>La información se respalda de forma automática en otro servidor.</p><p data-en>Data is backed up automatically to a separate server.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3 data-es>Historial guardado</h3><h3 data-en>History kept</h3><p data-es>Al pasar de año escolar, las notas y registros anteriores quedan consultables.</p><p data-en>When the school year rolls over, past grades and records remain available.</p></div></div>
+      <div class="garantia"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div><div><h3 data-es>Siempre al día</h3><h3 data-en>Always up to date</h3><p data-es>Funciona en el navegador y las actualizaciones las hacemos nosotros.</p><p data-en>Runs in the browser, and we handle every update.</p></div></div>
+    </div>
+  </section>
+
+  <section id="implementacion" class="revela">
+    <div class="cab"><p class="sobre" data-es>Implementación incluida</p><p class="sobre" data-en>Onboarding included</p>
+      <h2 data-es>Nosotros montamos tu colegio; tú solo lo usas.</h2><h2 data-en>We set up your school; you just use it.</h2></div>
+    <div class="pasos">
+      <div><h3 data-es>Pruebas la demo y conversamos</h3><h3 data-en>Try the demo and talk to us</h3><p data-es>Recorres el colegio de ejemplo y nos cuentas cómo funciona el tuyo.</p><p data-en>Explore the sample school and tell us how yours works.</p></div>
+      <div><h3 data-es>Llenas la ficha del colegio</h3><h3 data-en>Fill in the school form</h3><p data-es>Datos, logo, año escolar, cuotas y métodos de pago que aceptas.</p><p data-en>Details, logo, school year, fees and accepted payment methods.</p></div>
+      <div><h3 data-es>Creamos tu colegio y tu web</h3><h3 data-en>We create your school and website</h3><p data-es>Con su propia dirección, tus datos de contacto y el usuario del administrador.</p><p data-en>With its own address, your contact details and the admin account.</p></div>
+      <div><h3 data-es>Cargamos tu información</h3><h3 data-en>We load your data</h3><p data-es>Grados, secciones, materias, alumnos, representantes, personal y cuotas desde tus listados.</p><p data-en>Grades, sections, subjects, students, parents, staff and fees from your lists.</p></div>
+      <div><h3 data-es>Capacitamos a tu equipo</h3><h3 data-en>We train your team</h3><p data-es>Dirección, administración y docentes aprenden su parte del sistema.</p><p data-en>Management, office staff and teachers learn their part of the system.</p></div>
+      <div><h3 data-es>Las familias reciben su acceso</h3><h3 data-en>Families get their access</h3><p data-es>Cada representante empieza a ver cuotas, notas y avisos desde su celular.</p><p data-en>Every parent starts seeing fees, grades and notices from their phone.</p></div>
+    </div>
+  </section>
+
+  <section id="tecnologia" class="revela">
+    <div class="cab"><p class="sobre" data-es>Construido con</p><p class="sobre" data-en>Built with</p>
+      <h2 data-es>Tecnología web sólida, sin nada que instalar.</h2><h2 data-en>Solid web technology, nothing to install.</h2></div>
+    <div class="tec"><span>PHP 8.3</span><span>JavaScript</span><span>SQL</span><span>HTML5 y CSS</span><span data-es>HTTPS en todo el sistema</span><span data-en>HTTPS everywhere</span><span data-es>Diseño adaptable al celular</span><span data-en>Mobile-responsive design</span><span data-es>Multicolegio con datos aislados</span><span data-en>Multi-school with isolated data</span></div>
+  </section>
+
+  <div class="contacto revela" id="contacto">
+    <div><h2 data-es>¿Quieres verlo funcionando en tu colegio?</h2><h2 data-en>Want to see it running at your school?</h2>
+      <p data-es>Entra a la demo pública ahora mismo o escríbenos: te preparamos una propuesta según la cantidad de alumnos y lo que necesites ordenar primero.</p><p data-en>Open the public demo right now or write to us: we'll prepare a proposal based on your number of students and what you need to sort out first.</p></div>
+    <div class="datos">
+      <a href="https://demo.tusistemaedu.com" target="_blank" rel="noopener"><span data-es>Demo pública</span><span data-en>Public demo</span> demo.tusistemaedu.com</a>
+      <a href="https://tusistemaedu.com" target="_blank" rel="noopener"><span>Web</span> tusistemaedu.com</a>
+      <!--CORREO-->
+
+      <!--/CORREO-->
+      <a href="presentacion/Sistema-Educativo-presentacion.pdf" download><span data-es>Presentación</span><span data-en>Presentation</span> PDF</a>
+    </div>
+  </div>
+
+  <section id="novedades" class="revela">
+    <div class="cab"><p class="sobre" data-es>Novedades</p><p class="sobre" data-en>What's new</p></div>
+    <div class="novedades">
+      <!--NOVEDADES-->
+      <p><b><span data-es>5-dic-2026</span><span data-en>Dec 5, 2026</span></b> · <span data-es>Publicación de la vitrina, con presentación en PDF y acceso directo a la demo de cada perfil.</span><span data-en>Showcase published, with a PDF presentation and direct access to the demo for each role.</span></p>
+      <p><a href="CHANGELOG.md">CHANGELOG.md</a></p>
+      <!--/NOVEDADES-->
+    </div>
+  </section>
+</main>
+
+<footer class="envoltura"><span>© 2026 Kusarive Solutions LLC</span><span data-es>Sistema propietario. Este repositorio es una vitrina: no contiene el código del sistema.</span><span data-en>Proprietary system. This repository is a showcase: it does not contain the system's source code.</span></footer>
+
+<div class="visor" hidden role="dialog" aria-modal="true"><button type="button" aria-label="Cerrar">×</button><div><img alt=""><p></p></div></div>
+
+<script>
+(function(){
+  var raiz=document.documentElement;
+  function idioma(l){raiz.lang=l;document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('idioma',l)}catch(e){}}
+  var guardado=null;try{guardado=localStorage.getItem('idioma')}catch(e){}
+  idioma(guardado==='en'?'en':'es');
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){idioma(b.dataset.lang)}});
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function abrir(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.onclick=function(){abrir(t)};t.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];abrir(n);n.focus()}}});
+  if(tabs.length)abrir(tabs[0]);
+
+  var visor=document.querySelector('.visor'),vi=visor.querySelector('img'),vp=visor.querySelector('p');
+  document.querySelectorAll('.galeria figure,.moviles figure').forEach(function(f){f.tabIndex=0;function ver(){var im=f.querySelector('img');vi.src=im.src;vi.alt=im.alt;var c=f.querySelector('figcaption:not([hidden])');var cs=[].slice.call(f.querySelectorAll('figcaption')).filter(function(x){return getComputedStyle(x).display!=='none'});vp.textContent=cs.length?cs[0].textContent:'';visor.hidden=false}f.onclick=ver;f.onkeydown=function(e){if(e.key==='Enter')ver()}});
+  function cerrar(){visor.hidden=true}visor.onclick=function(e){if(e.target!==vi)cerrar()};document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.revela').forEach(function(s){io.observe(s)})}else{document.querySelectorAll('.revela').forEach(function(s){s.classList.add('visto')})}
+})();
+</script>
+</body>
+</html>
