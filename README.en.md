@@ -170,6 +170,7 @@ Onboarding includes loading your data and training your team.
 
 ## What's new
 
+- **Dec 5, 2026** · Term grade the Venezuelan way: average out of 20, a letter from each school's own scale and how many subjects were failed. Students, parents and the student record all show it.
 - **Dec 5, 2026** · Grades are published by date: students and parents see each term once management publishes it. Parents see their child's attendance by month, with totals.
 - **Dec 5, 2026** · Showcase published, with a PDF presentation and direct access to the demo for each role.
 
